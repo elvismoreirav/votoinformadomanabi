@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1E4D3A">
 <title>Voto informado Manabí</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
@@ -18,6 +19,9 @@
 --c1:light-dark(#1E4D3A,#A3B7A5);--c2:light-dark(#B89F6A,#D6C29A);--hero:#1E4D3A;--heroInk:#F9F8F4}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,select,input,[data-ax]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body:has(dialog[open]){overflow:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--c2);outline-offset:2px}
@@ -54,7 +58,7 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02;margin:0 0 12px;font-weight:6
 main{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 48px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .search{flex:1 1 260px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:10px 14px;font-size:16px}
-.tabs{display:none;gap:6px;overflow-x:auto;margin-bottom:12px}
+.tabs{display:none;gap:6px;margin-bottom:12px}
 .tab{flex:1 0 auto;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;padding:8px 12px}
 .tab[aria-selected=true]{background:var(--g);color:#fff;border-color:var(--g)}
 .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
@@ -97,7 +101,7 @@ dialog::backdrop{background:rgba(8,20,14,.6)}
 .radial .ax circle{fill:var(--g2);stroke:var(--g7);stroke-width:1.5}
 .radial .ax.on circle{fill:var(--g7)}
 .radial .ax.on text{fill:var(--bg);stroke:none}
-.radial text{font:600 11px Montserrat,sans-serif;fill:var(--ink);text-anchor:middle}
+.radial text{font:600 12px Montserrat,sans-serif;fill:var(--ink);text-anchor:middle}
 .radial line{stroke:var(--line);stroke-width:2}
 .vision{background:var(--g1);border-radius:12px;padding:10px 12px;font-size:15px;margin:0 0 12px}
 .props h3{margin:0 0 8px;font-size:18px}
@@ -106,8 +110,52 @@ dialog::backdrop{background:rgba(8,20,14,.6)}
 .mf a{margin-left:auto}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;color:var(--mute);font-size:13px}
+.cur{display:none}
+.tab .n{display:inline-block;margin-left:4px;font-size:11px;line-height:16px;min-width:16px;border-radius:999px;padding:0 5px;background:var(--g2);color:var(--ink)}.tab .n:empty{display:none}
+.tab[aria-selected=true] .n{background:#F9F8F4;color:#1E4D3A}
+.short{display:none}
+dialog[open]{display:flex;flex-direction:column}.mb{flex:1 1 auto;min-height:0}
+.axnav{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.axnav .btn{flex:1 1 140px;justify-content:center}
+.props li{line-height:1.5}
+.loadmsg{color:var(--mute);padding:20px 0}
+@media(max-width:1000px){.stick{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 calc(-1*max(4vw,16px));padding:8px max(4vw,16px) 8px;border-bottom:1px solid var(--line)}.tools{margin-bottom:0}.tabs{margin:8px 0 0}.board{margin-top:12px}.col{scroll-margin-top:150px}}
 @media(max-width:1000px){.board{grid-template-columns:minmax(0,1fr)}.tabs{display:flex}.col[hidden]{display:none}.col:not(.on){display:none}}
-@media(max-width:760px){.hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "map" "sum"}.map{height:min(78vw,360px)}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.tab{font-size:14px;padding:6px 4px}.mb{grid-template-columns:minmax(0,1fr)}.radial{max-width:360px}}
+@media(max-width:760px){
+body{font-size:15px}
+header.top{padding:8px 16px;padding-top:max(8px,env(safe-area-inset-top))}header.top img{height:20px}header.top span{font-size:12px}
+.hero{padding:16px 16px 0}
+h1{font-size:30px;margin-bottom:8px}
+.lead{font-size:14px;line-height:1.5;margin-bottom:12px}
+.pick{gap:6px;margin-bottom:10px}.chip{padding:8px 14px}
+.hero select{width:100%}
+.mapnote{font-size:12px;line-height:1.45}
+.mapbox{margin-top:10px}
+.summary{padding:14px;margin-top:12px;border-radius:14px 14px 0 0}.summary h2{font-size:24px;margin-bottom:2px}.summary p{font-size:14px}
+.circs{display:flex;overflow-x:auto;gap:8px;margin:10px -14px 0;padding:0 14px 4px;scroll-snap-type:x proximity;scrollbar-width:none}.circs::-webkit-scrollbar{display:none}
+.circ{flex:0 0 auto;width:min(72%,240px);scroll-snap-align:start;padding:8px 10px;border-left-width:5px}.circ b{font-size:13px}.circ small{font-size:12px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+main{padding:0 12px 32px}
+.stick{margin:0 -12px;padding:8px 12px;box-shadow:0 6px 12px -10px rgba(0,0,0,.35)}
+.cur{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:6px;color:var(--mute)}.cur b{color:var(--ink);font-size:14px}
+.cur button{min-height:32px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--g7)}
+.search{min-height:44px;padding:8px 12px}
+.tabs{gap:4px;overflow:visible}.tab{min-height:44px;font-size:13px;padding:4px 2px;line-height:1.15;border-radius:9px}
+.long{display:none}.short{display:inline}
+.col{padding:12px 10px;border-radius:14px}.col>h3{font-size:22px;line-height:1.1}.col>.sub{font-size:13px;line-height:1.4;margin-bottom:8px}
+.col.pre .cards{grid-template-columns:minmax(0,1fr)}
+.seg{flex-wrap:nowrap;overflow-x:auto;margin:0 -10px 10px;padding:0 10px 4px;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}.seg button{flex:none;font-size:13px}
+.card{padding:12px;border-radius:12px}.card .hd{align-items:flex-start;gap:8px}.badge{font-size:12px}.org{font-size:14px}
+.who{gap:10px;margin:8px 0 2px}.av{width:42px;height:42px;font-size:15px}.who b{font-size:16px}.vice{margin:0 0 2px 52px;font-size:13px}
+.names li{font-size:14px;grid-template-columns:18px 1fr}.names small{font-size:12px}
+.act .btn{width:100%;justify-content:center}
+footer{padding:0 16px 28px;font-size:12px}
+dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
+.mh{padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}.mh h2{font-size:21px}.mh p{font-size:13px}
+.mb{max-height:none;padding:12px 14px;gap:12px}
+.vision{font-size:14px}
+.props h3{font-size:19px}.props ol{padding-left:20px}.props li{font-size:15px}
+.mf{padding:8px 14px;padding-bottom:max(8px,env(safe-area-inset-bottom));font-size:12px}.mf span{flex-basis:100%}.mf a{margin:0;width:100%;justify-content:center}
+}
+@media(max-width:760px){.hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "map" "sum"}.map{height:min(74vw,320px)}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.mb{grid-template-columns:minmax(0,1fr)}.radial{max-width:340px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -122,7 +170,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;color:var(--m
    <label for="allc" class="mapnote">Otro cantón de Manabí</label><br>
    <select id="allc"></select>
   </div>
-  <div class="summary" id="summary"></div>
+  <div class="summary" id="summary"><p>Cargando candidaturas…</p></div>
   <div class="mapbox">
    <svg class="map" id="map" role="img" aria-label="Mapa de Manabí por cantones"></svg>
    <button class="back" id="back" hidden>← Ver toda Manabí</button>
@@ -131,12 +179,15 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;color:var(--m
  </div>
 </section>
 <main>
- <div class="tools"><input class="search" id="q" type="search" placeholder="Buscar candidata, candidato u organización" aria-label="Buscar"></div>
+ <div class="stick" id="stick">
+ <div class="cur"><span>Cantón: <b id="curn">Manabí</b></span><button id="chg" type="button">Cambiar</button></div>
+ <div class="tools"><input class="search" id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Buscar candidato o partido" aria-label="Buscar candidato, lista o partido"></div>
  <div class="tabs" role="tablist" id="tabs">
-  <button class="tab" role="tab" data-c="pre" aria-selected="false">Prefectura</button>
-  <button class="tab" role="tab" data-c="alc" aria-selected="true">Alcaldía</button>
-  <button class="tab" role="tab" data-c="con" aria-selected="false">Concejales</button>
-  <button class="tab" role="tab" data-c="jun" aria-selected="false">Juntas parroquiales</button>
+  <button class="tab" role="tab" data-c="pre" aria-selected="false">Prefectura<span class="n" data-n="pre"></span></button>
+  <button class="tab" role="tab" data-c="alc" aria-selected="true">Alcaldía<span class="n" data-n="alc"></span></button>
+  <button class="tab" role="tab" data-c="con" aria-selected="false">Concejales<span class="n" data-n="con"></span></button>
+  <button class="tab" role="tab" data-c="jun" aria-selected="false">Juntas<span class="long"> parroquiales</span><span class="n" data-n="jun"></span></button>
+ </div>
  </div>
  <div class="board">
   <section class="col pre" id="col-pre"><h3>Prefectura de Manabí</h3><p class="sub">Binomio prefecto/a y viceprefecto/a: vota toda la provincia</p><div class="cards" id="pre"></div></section>
@@ -148,7 +199,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;color:var(--m
 <footer>Fuente: CNE Voto Informado (nóminas tomadas en noviembre de 2026) y planes de trabajo registrados. Circunscripciones de Portoviejo según El Diario (mayo de 2026). Las propuestas se resumen de forma automática a partir del plan oficial; ante cualquier duda, abre el documento completo. Portal elaborado por Shalom.</footer>
 <dialog id="dlg" aria-labelledby="dt">
  <div class="mh"><div><h2 id="dt"></h2><p id="dsub"></p></div><button class="x" id="dx" aria-label="Cerrar">×</button></div>
- <div class="mb"><div><p class="vision" id="dvis" hidden></p><svg class="radial" id="rad" viewBox="0 0 400 400" role="img" aria-label="Ejes del plan"></svg></div><div class="props" id="dprops"></div></div>
+ <div class="mb"><div><p class="vision" id="dvis" hidden></p><svg class="radial" id="rad" viewBox="0 0 360 360" role="img" aria-label="Ejes del plan"></svg></div><div class="props" id="dprops"></div></div>
  <div class="mf"><span>Resumen automático del plan registrado en el CNE.</span><a class="btn" id="dlink" target="_blank" rel="noopener">Abrir plan oficial</a></div>
 </dialog>
 <script>
@@ -173,7 +224,7 @@ const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[
 let plans=[];
 function match(L){if(!st.q)return true;const q=st.q;return (L.org_nombre+' '+L.lista+' '+L.cands.map(c=>c.p+' '+c.s).join(' ')).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().includes(q)}
 function card(L,g,big){
- const i=plans.push({L,g})-1, hasP=!!L.plan;
+ const i=plans.push({L,g})-1, hasP=!!L.hp;
  const people=big?`<div class="who"><div class="av" aria-hidden="true">${esc(ini(L.cands[0].p))}</div><div><b>${esc(tc(L.cands[0].p))}</b></div></div>${g.dign==='PREFECTO'&&L.cands[0].s?`<p class="vice">Viceprefecto/a: ${esc(tc(L.cands[0].s))}</p>`:''}`
  :`<ol class="names">${L.cands.map(c=>`<li><span>${c.n}</span><div>${esc(tc(c.p))}${c.s?`<small>Suplente: ${esc(tc(c.s))}</small>`:''}</div></li>`).join('')}</ol>`;
  return `<article class="card"><div class="hd"><span class="badge">Lista ${esc(L.lista)}</span><span class="org">${esc(ORGTC(L.org_nombre))}</span></div>${people}
@@ -203,12 +254,15 @@ function render(){
  $('#pseg').innerHTML=gj.map(g=>`<button aria-pressed="${g.area===st.par}" data-par="${esc(g.area)}">${esc(g.area)}</button>`).join('');
  const g3=gj.find(g=>g.area===st.par);const lj=g3?g3.listas.filter(match):[];
  $('#jun').innerHTML=!c?'':!g3?empty(`Aún no cargamos juntas parroquiales de ${esc(c)}.`):lj.length?lj.map(L=>card(L,g3,false)).join(''):empty('Ninguna lista coincide con tu búsqueda.');
+ const cnt={pre:lp.length,alc:la.length,con:gc.reduce((a,g)=>a+g.listas.filter(match).length,0),jun:gj.reduce((a,g)=>a+g.listas.filter(match).length,0)};
+ document.querySelectorAll('.tab .n').forEach(n=>n.textContent=st.q?cnt[n.dataset.n]:'');
+ $('#curn').textContent=c||'Toda Manabí';
  summary();drawMap();
 }
 function summary(){
  const c=st.c,s=$('#summary');
  if(!c){const n=D.grupos.reduce((a,g)=>a+g.listas.reduce((b,L)=>b+L.cands.length,0),0);s.innerHTML=`<h2>Manabí</h2><p>Los 22 cantones: ${n} candidaturas principales a prefectura, alcaldía, concejo y juntas parroquiales, según Voto Informado del CNE. Toca un cantón en el mapa.</p>`;return}
- const gs=D.grupos.filter(g=>g.canton===c),n=gs.reduce((a,g)=>a+g.listas.length,0),pl=gs.reduce((a,g)=>a+g.listas.filter(L=>L.plan).length,0);
+ const gs=D.grupos.filter(g=>g.canton===c),n=gs.reduce((a,g)=>a+g.listas.length,0),pl=gs.reduce((a,g)=>a+g.listas.filter(L=>L.hp).length,0);
  const nj=gs.filter(g=>g.dign==='VOCALES').length;
  let h=`<h2>${esc(c)}</h2><p>${gs.length?`${n} listas inscritas${nj?`, ${nj} ${nj>1?'juntas parroquiales':'junta parroquial'}`:''}. ${pl?`${pl} listas con propuestas resumidas.`:'Sus planes de trabajo se pueden consultar en Voto Informado.'}`:'Todavía no hay candidaturas cargadas para este cantón.'}</p>`;
  const gcs=gs.filter(g=>g.dign.startsWith('CONCEJALES')).sort((a,b)=>ORD.indexOf(a.dign)-ORD.indexOf(b.dign));
@@ -224,10 +278,10 @@ function drawMap(){
   h+=ps.map(p=>{const nm=p.n.replace(/ \(.*\)/,'');const urb=p.id.endsWith('50');const ar=jun.find(a=>pmatch(a,nm));const cls=urb?(CI[c]?' c1':''):(ar?' has':'')+(ar&&ar===st.par?' sel':'');
    return `<path class="pq${cls}" data-pq="${esc(urb?'':(ar||nm))}" d="${p.d}"><title>${esc(p.n)}</title></path>`}).join('');
   const f=(parseFloat(vb.split(' ')[2])/G.w);
-  h+=ps.map(p=>`<text class="dk" x="${p.cen[0]}" y="${p.cen[1]}" text-anchor="middle" style="font-size:${(13*f).toFixed(2)}px;stroke-width:${(3*f).toFixed(2)}px">${esc(p.id.endsWith('50')?'Zona urbana':p.n.replace(/ \(.*\)/,''))}</text>`).join('');
+  h+=ps.map(p=>`<text class="dk" x="${p.cen[0]}" y="${p.cen[1]}" text-anchor="middle" style="font-size:${((MOB.matches?17:13)*f).toFixed(2)}px;stroke-width:${(3*f).toFixed(2)}px">${esc(p.id.endsWith('50')?'Zona urbana':p.n.replace(/ \(.*\)/,''))}</text>`).join('');
  } else h+=G.cantones.map(x=>`<text x="${x.c[0]}" y="${x.c[1]}" text-anchor="middle" style="font-size:${['Manta','Portoviejo','Chone','Pedernales','El Carmen','Jipijapa'].includes(x.n)?11:9}px">${esc(x.n)}</text>`).join('');
  m.setAttribute('viewBox',vb);m.innerHTML=h;$('#back').hidden=!c;
- $('#mapnote').textContent=CI[c]?`Zona urbana con rayas: circunscripción 1 (${CI[c].CONCEJALES_URB1}) y 2 (${CI[c].CONCEJALES_URB2}). La cartografía INEC no separa las parroquias urbanas, por eso se muestran juntas. En verde, parroquias rurales con junta.`:c?'En verde, las parroquias rurales con junta parroquial; toca una para ver sus listas. Límites INEC 2015: alguna parroquia reciente puede no aparecer en el mapa, pero sí en la lista.':'Límites cantonales y parroquiales: INEC. Toca un cantón para acercarte.'}
+ $('#mapnote').textContent=CI[c]?`Rayas: zona urbana, donde votan las circunscripciones 1 y 2 (el mapa del INEC no separa sus parroquias). En verde, parroquias rurales con junta: tócalas para ver sus listas.`:c?'En verde, las parroquias rurales con junta parroquial; toca una para ver sus listas. Límites INEC 2015: alguna parroquia reciente puede no aparecer en el mapa, pero sí en la lista.':'Límites cantonales y parroquiales: INEC. Toca un cantón para acercarte.'}
 function setC(n,push){st.c=n;st.par=null;st.con=null;
  document.querySelectorAll('#pick .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cn===n));$('#allc').value=n||'';
  if(n)setTab(D.grupos.some(g=>g.canton===n&&g.dign==='ALCALDE')?'alc':'jun');
@@ -235,41 +289,53 @@ function setC(n,push){st.c=n;st.par=null;st.con=null;
 function setTab(t){st.tab=t;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.c===t));document.querySelectorAll('.col').forEach(c=>c.classList.toggle('on',c.id==='col-'+t))}
 // modal
 const dlg=$('#dlg');let cur=null,ax=0;
-function openPlan(i){cur=plans[i];ax=0;const{L,g}=cur;
+let PL=null,plP=null;const loadPL=()=>plP||(plP=fetch('planes.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(p=>PL=p).catch(e=>{plP=null;throw e}));
+async function openPlan(i){cur=plans[i];ax=0;const{L,g}=cur;
  $('#dt').textContent=ORGTC(L.org_nombre)+' · Lista '+L.lista;
  const dn=g.dign==='PREFECTO'?'Prefectura de Manabí: '+tc(L.cands[0].p):g.dign==='ALCALDE'?'Alcaldía de '+g.canton+': '+tc(L.cands[0].p):g.dign==='VOCALES'?'Junta parroquial de '+g.area+' ('+g.canton+')':'Concejales de '+g.canton+', '+DL[g.dign].t.toLowerCase();
- $('#dsub').textContent=dn;const v=L.plan.vision;$('#dvis').hidden=!v;$('#dvis').textContent=v?'“'+v+'”':'';
- const a=$('#dlink');a.href=L.plan.url||'#';a.hidden=!L.plan.url;a.textContent='Abrir plan oficial (PDF)';
- drawRad();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}
-function drawRad(){const E=cur.L.plan.ejes,n=E.length,R=140,cx=200,cy=200;
- if(!n){$('#rad').innerHTML=`<text x="200" y="200">Sin propuestas legibles</text>`;$('#dprops').innerHTML=`<p>El plan no permitió extraer propuestas de forma automática. Ábrelo completo con el botón de abajo.</p>`;return}
+ $('#dsub').textContent=dn;
+ if(!PL){$('#dvis').hidden=true;$('#rad').innerHTML='';$('#dprops').innerHTML='<p class="loadmsg">Cargando propuestas…</p>';$('#dlink').hidden=true;if(!dlg.open){if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}
+  try{await loadPL()}catch(e){$('#dprops').innerHTML='<p class="loadmsg">No se pudieron cargar las propuestas. Revisa tu conexión e inténtalo de nuevo.</p>';return}
+  if(cur!==plans[i])return}
+ const P=PL[L.id];if(!P){$('#dprops').innerHTML='<p class="loadmsg">Plan no disponible.</p>';return}cur.P=P;
+ const v=P.vision;$('#dvis').hidden=!v;$('#dvis').textContent=v?'“'+v+'”':'';
+ const a=$('#dlink');a.href=P.url||'#';a.hidden=!P.url;a.textContent='Abrir plan oficial (PDF)';
+ drawRad();if(!dlg.open){if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}$('.mb').scrollTop=0}
+function wrapL(t,m){const o=[];let c='';for(const w of t.split(' ')){if(c&&(c+' '+w).length>(w.length<=2?m+3:m)){o.push(c);c=w}else c=c?c+' '+w:w}if(c)o.push(c);return o.slice(0,3)}
+function drawRad(){const E=cur.P.ejes,n=E.length,R=n>=8?128:126,r=n>=8?46:50,cx=180,cy=180;
+ if(!n){$('#rad').innerHTML=`<text x="180" y="180">Sin propuestas legibles</text>`;$('#dprops').innerHTML=`<p>El plan no permitió extraer propuestas de forma automática. Ábrelo completo con el botón de abajo.</p>`;return}
  let h='';E.forEach((e,i)=>{const t=-Math.PI/2+i*2*Math.PI/n,x=cx+R*Math.cos(t),y=cy+R*Math.sin(t);h+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`});
- h+=`<circle cx="${cx}" cy="${cy}" r="62" fill="${'#1E4D3A'}"/><text x="${cx}" y="${cy-6}" style="fill:#fff;font-size:14px">Plan de</text><text x="${cx}" y="${cy+12}" style="fill:#fff;font-size:14px">trabajo</text>`;
- E.forEach((e,i)=>{const t=-Math.PI/2+i*2*Math.PI/n,x=cx+R*Math.cos(t),y=cy+R*Math.sin(t);const w=e.nombre.split(/ (?=[a-zA-Záéíóú]{4,})/);const l1=e.nombre.split(' ');const half=Math.ceil(l1.length/2);
-  h+=`<g class="ax${i===ax?' on':''}" data-ax="${i}" tabindex="0" role="button" aria-label="${esc(e.nombre)}"><circle cx="${x}" cy="${y}" r="47"/><text x="${x}" y="${y-6}">${esc(l1.slice(0,half).join(' '))}</text><text x="${x}" y="${y+9}">${esc(l1.slice(half).join(' '))}</text><text x="${x}" y="${y+26}" style="font-size:11px;opacity:.8">${e.propuestas.length} prop.</text></g>`});
+ h+=`<circle cx="${cx}" cy="${cy}" r="50" fill="${'#1E4D3A'}"/><text x="${cx}" y="${cy-6}" style="fill:#fff;font-size:14px">Plan de</text><text x="${cx}" y="${cy+12}" style="fill:#fff;font-size:14px">trabajo</text>`;
+ const fs=n>=8?11:12;E.forEach((e,i)=>{const t=-Math.PI/2+i*2*Math.PI/n,x=cx+R*Math.cos(t),y=cy+R*Math.sin(t);const ls=wrapL(e.nombre,n>=8?11:12),y0=y-ls.length*fs*.55-4;
+  h+=`<g class="ax${i===ax?' on':''}" data-ax="${i}" tabindex="0" role="button" aria-label="${esc(e.nombre)}, ${e.propuestas.length} propuestas"><circle cx="${x}" cy="${y}" r="${r}"/>${ls.map((l,k)=>`<text x="${x}" y="${(y0+fs*(k+.9)).toFixed(1)}" style="font-size:${fs}px">${esc(l)}</text>`).join('')}<text x="${x}" y="${(y0+fs*(ls.length+.9)+5).toFixed(1)}" style="font-size:${fs-1}px;opacity:.85">${e.propuestas.length} prop.</text></g>`});
  $('#rad').innerHTML=h;const e=E[ax];
- $('#dprops').innerHTML=`<h3>${esc(e.nombre)}</h3><ol>${e.propuestas.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>`}
+ $('#dprops').innerHTML=`<h3>${esc(e.nombre)} <small style="font:500 13px Montserrat,sans-serif;color:var(--mute)">Eje ${ax+1} de ${n}</small></h3><ol>${e.propuestas.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>${n>1?`<div class="axnav"><button class="btn ghost" data-axs="-1">← Eje anterior</button><button class="btn" data-axs="1">Siguiente eje →</button></div>`:''}`}
+const MOB=matchMedia('(max-width:760px)');
+function goAx(k){ax=k;drawRad();if(MOB.matches)$('#dprops').scrollIntoView({behavior:'smooth',block:'start'});else $('#dprops').scrollTop=0}
 // eventos
-document.addEventListener('click',e=>{const t=e.target.closest('[data-p],[data-con],[data-par],[data-cn],[data-pq],[data-ax],.tab,#back,#dx');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-p],[data-con],[data-par],[data-cn],[data-pq],[data-ax],[data-axs],.tab,#back,#dx,#chg');if(!t)return;
  if(t.dataset.p)openPlan(+t.dataset.p);
  else if(t.dataset.con){st.con=t.dataset.con;setTab('con');render();if(t.classList.contains('circ'))$('#col-con').scrollIntoView({behavior:'smooth'})}
  else if(t.dataset.par){st.par=t.dataset.par;render()}
  else if(t.dataset.cn){if(t.dataset.cn!==st.c)setC(t.dataset.cn)}
  else if(t.dataset.pq!==undefined){const n=t.dataset.pq;if(n&&D.grupos.some(g=>g.canton===st.c&&g.area===n)){st.par=n;setTab('jun');render();$('#col-jun').scrollIntoView({behavior:'smooth'})}else if(!n){setTab('con');render();$('#col-con').scrollIntoView({behavior:'smooth'})}}
- else if(t.dataset.ax){ax=+t.dataset.ax;drawRad()}
- else if(t.classList.contains('tab'))setTab(t.dataset.c);
+ else if(t.dataset.ax){goAx(+t.dataset.ax)}
+ else if(t.dataset.axs){const n=cur.P.ejes.length;goAx((ax+ +t.dataset.axs+n)%n)}
+ else if(t.classList.contains('tab')){setTab(t.dataset.c);const b=$('.board').getBoundingClientRect().top;if(b<0)window.scrollTo({top:b+scrollY-$('#stick').offsetHeight-8})}
+ else if(t.id==='chg'){window.scrollTo({top:0,behavior:'smooth'})}
  else if(t.id==='back')setC(null);
  else if(t.id==='dx')dlg.close()});
-document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset?.ax){e.preventDefault();ax=+e.target.dataset.ax;drawRad()}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset?.ax){e.preventDefault();goAx(+e.target.dataset.ax)}});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 $('#q').addEventListener('input',e=>{st.q=e.target.value.trim().normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();render()});
-$('#allc').addEventListener('change',e=>setC(e.target.value||null));
+$('#allc').addEventListener('change',e=>{setC(e.target.value||null);if(MOB.matches&&e.target.value)$('#summary').scrollIntoView({behavior:'smooth',block:'start'})});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);const c=G.cantones.find(x=>slug(x.n)===h);if((c?.n||null)!==st.c)setC(c?.n||null,false)});
 // carga
 Promise.all([fetch('data.json').then(r=>r.json()),fetch('geo.json').then(r=>r.json()),fetch('logo.txt').then(r=>r.text())]).then(([d,g,lg])=>{D=d;G=g;$('#logo').src='data:image/png;base64,'+lg.trim();
  $('#pick').innerHTML=['Manta','Portoviejo','Chone'].map(n=>`<button class="chip" data-cn="${n}" aria-pressed="false">${n}</button>`).join('');
  $('#allc').innerHTML='<option value="">Toda Manabí</option>'+G.cantones.map(x=>x.n).sort((a,b)=>a.localeCompare(b,'es')).map(n=>`<option value="${esc(n)}">${esc(n)}${hasData(n)?'':' (sin datos aún)'}</option>`).join('');
- const h=location.hash.slice(1),c=G.cantones.find(x=>slug(x.n)===h);setC(c?c.n:'Manta',false)}).catch(()=>{$('#summary').innerHTML='<p>No se pudieron cargar los datos. Recarga la página.</p>'});
+ const h=location.hash.slice(1),c=G.cantones.find(x=>slug(x.n)===h);setC(c?c.n:'Manta',false);
+ (window.requestIdleCallback||setTimeout)(()=>loadPL().catch(()=>{}),{timeout:2500})}).catch(()=>{$('#summary').innerHTML='<p>No se pudieron cargar los datos. Recarga la página.</p>'});
 }
 </script>
 </body>
