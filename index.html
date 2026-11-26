@@ -42,16 +42,17 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02;margin:0 0 12px;font-weight:6
 .summary h2{font-size:26px;margin:0 0 6px}
 .summary p{margin:0;color:#d9e0d6;font-size:15px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:10px 0 4px}
-.stats div{background:rgba(249,248,244,.06);border:1px solid rgba(163,183,165,.25);border-radius:12px;padding:8px 12px}
+.stats div{background:linear-gradient(160deg,rgba(249,248,244,.09),rgba(249,248,244,.03));border-radius:16px 4px 16px 4px;padding:9px 12px}
 .stats b{display:block;font:600 30px/1 "Cormorant Garamond",Georgia,serif;font-feature-settings:"lnum" 1;font-variant-numeric:lining-nums;color:#F9F8F4}
 .stats span{display:block;font-size:12px;color:#c9d3c6;margin-top:4px;line-height:1.25}
 .summary .hint{margin-top:8px;font-size:13px}
 .eyebrow{margin:16px 0 8px!important;font-size:11px!important;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#D6C29A!important}
 .circs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.circ{position:relative;display:flex;flex-direction:column;gap:8px;border-radius:14px;padding:12px;text-align:left;cursor:pointer;color:#fff;min-height:44px;border:1px solid color-mix(in srgb,var(--k) 45%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--k) 22%,#1E4D3A) 0%,#1a4231 70%);transition:transform .15s,border-color .15s,box-shadow .15s;overflow:hidden}
-.circ::after{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--k)}
-.circ:hover,.circ.on{border-color:var(--k);box-shadow:0 6px 18px -8px rgba(0,0,0,.5);transform:translateY(-1px)}
-.circ.on{box-shadow:0 0 0 2px var(--k)}
+.circ{position:relative;display:flex;flex-direction:column;gap:8px;border:0;border-radius:20px 6px 20px 6px;padding:12px 14px;text-align:left;cursor:pointer;color:#fff;min-height:44px;background:radial-gradient(120% 90% at 100% 100%,color-mix(in srgb,var(--k) 30%,transparent) 0%,transparent 60%),linear-gradient(160deg,#235a44 0%,#1a4231 100%);box-shadow:0 10px 24px -18px rgba(0,0,0,.7);transition:transform .15s,background .15s;overflow:hidden}
+.cwm{position:absolute;right:8px;bottom:-14px;font:600 110px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;color:var(--k);opacity:.16;pointer-events:none}
+.circ>*{position:relative}.circ>.cwm{position:absolute}
+.circ:hover{transform:translateY(-2px)}
+.circ.on{background:radial-gradient(130% 100% at 100% 100%,color-mix(in srgb,var(--k) 48%,transparent) 0%,transparent 65%),linear-gradient(160deg,#2a6a50 0%,#1d4a37 100%)}.circ.on .cgo::before{content:"● ";font-size:9px;vertical-align:2px}
 .ctop{display:flex;align-items:center;gap:10px}
 .cnum{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:#16261e;font:700 19px/1 Montserrat,system-ui,sans-serif}
 .ctt{display:flex;flex-direction:column;min-width:0}
@@ -61,7 +62,7 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02;margin:0 0 12px;font-weight:6
 .cps{display:flex;flex-wrap:wrap;gap:4px}
 .cps i{font-style:normal;font-size:11.5px;line-height:1.2;padding:3px 8px;border-radius:999px;background:rgba(249,248,244,.1);border:1px solid rgba(249,248,244,.16);color:#eef0ea}
 .cps i.more{background:transparent;border-style:dashed}
-.cft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;border-top:1px solid rgba(249,248,244,.12);font-size:12px;color:#c9d3c6}
+.cft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px;font-size:12px;color:#c9d3c6}
 .cgo{font-weight:700;color:var(--k)}
 .mapbox{position:relative}
 .map{width:100%;height:clamp(320px,52vh,560px);display:block;touch-action:manipulation}
@@ -90,7 +91,12 @@ main{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 48px}
 .seg button i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--k);margin-right:6px;font-style:normal}
 .cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));align-items:start}
 .col.pre{grid-column:1/-1}.col.pre .cards{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.vice{margin:0 0 4px 60px;font-size:14px;color:var(--mute)}
-.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--oc,var(--line));border-radius:14px;padding:12px 14px;transition:box-shadow .15s,transform .15s}.card:hover{box-shadow:0 8px 22px -14px rgba(0,0,0,.45);transform:translateY(-1px)}
+.card{position:relative;overflow:hidden;background:var(--card);border-radius:22px 6px 22px 6px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 26px -22px rgba(0,0,0,.55);transition:box-shadow .2s,transform .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(0,0,0,.06),0 18px 32px -20px rgba(0,0,0,.5)}
+.card .hd{position:relative;padding:12px 64px 12px 14px;background:linear-gradient(120deg,color-mix(in srgb,var(--oc) 16%,var(--card)) 0%,color-mix(in srgb,var(--oc) 5%,var(--card)) 100%);border-radius:0 0 18px 0}
+.card .wm{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:600 56px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;color:var(--oc);opacity:.22;pointer-events:none}
+.card .bd{padding:4px 14px 14px}
+.card .badge{background:var(--card);box-shadow:0 1px 0 color-mix(in srgb,var(--oc) 30%,transparent)}
 .card .hd{display:flex;gap:10px;align-items:center}
 .badge{flex:none;font-size:13px;font-weight:700;background:var(--g2);color:var(--ink);border-radius:8px;padding:3px 8px;white-space:nowrap}
 .org{font-weight:600;font-size:15px;line-height:1.25}
@@ -162,7 +168,7 @@ main{padding:0 12px 32px}
 .col{padding:12px 10px;border-radius:14px}.col>h3{font-size:22px;line-height:1.1}.col>.sub{font-size:13px;line-height:1.4;margin-bottom:8px}
 .col.pre .cards{grid-template-columns:minmax(0,1fr)}
 .seg{flex-wrap:nowrap;overflow-x:auto;margin:0 -10px 10px;padding:0 10px 4px;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}.seg button{flex:none;font-size:13px}
-.card{padding:12px;border-radius:12px}.card .hd{align-items:flex-start;gap:8px}.badge{font-size:12px}.org{font-size:14px}
+.card{border-radius:18px 6px 18px 6px}.card .hd{align-items:flex-start;gap:8px;padding:10px 56px 10px 12px}.card .bd{padding:2px 12px 12px}.card .wm{font-size:46px}.badge{font-size:12px}.org{font-size:14px}
 .who{gap:10px;margin:8px 0 2px}.av{width:42px;height:42px;font-size:15px}.who b{font-size:16px}.vice{margin:0 0 2px 52px;font-size:13px}
 .names li{font-size:14px;grid-template-columns:18px 1fr}.names small{font-size:12px}
 .act .btn{padding:8px 12px;white-space:nowrap}.act .btn:first-child{flex:1 1 auto}.act .btn.cmp{flex:none}
@@ -291,8 +297,8 @@ function card(L,g,big){
  const i=plans.push({L,g})-1, hasP=!!L.hp;
  const people=big?`<div class="who"><div class="av" aria-hidden="true">${esc(ini(L.cands[0].p))}</div><div><b>${esc(tc(L.cands[0].p))}</b></div></div>${g.dign==='PREFECTO'&&L.cands[0].s?`<p class="vice">Viceprefecto/a: ${esc(tc(L.cands[0].s))}</p>`:''}`
  :`<ol class="names">${L.cands.map(c=>`<li><span>${c.n}</span><div>${esc(tc(c.p))}${c.s?`<small>Suplente: ${esc(tc(c.s))}</small>`:''}</div></li>`).join('')}</ol>`;
- return `<article class="card" style="--oc:${ACOL[L.org%ACOL.length]}"><div class="hd"><span class="badge">Lista ${esc(L.lista)}</span><span class="org">${esc(ORGTC(L.org_nombre))}</span></div>${people}
- <div class="act">${hasP?`<button class="btn" data-p="${i}">Ver propuestas</button><button class="btn ghost cmp" data-cmp="${i}" aria-pressed="${inCmp(L)}">${inCmp(L)?'✓ Elegida':'Comparar'}</button>`:`<span class="sub" style="align-self:center;font-size:13px;color:var(--mute)">Plan de trabajo en proceso de carga</span>`}</div></article>`}
+ return `<article class="card" style="--oc:${ACOL[L.org%ACOL.length]}"><div class="hd"><span class="wm" aria-hidden="true">${esc(String(L.lista).split('-')[0])}</span><span class="badge">Lista ${esc(L.lista)}</span><span class="org">${esc(ORGTC(L.org_nombre))}</span></div><div class="bd">${people}
+ <div class="act">${hasP?`<button class="btn" data-p="${i}">Ver propuestas</button><button class="btn ghost cmp" data-cmp="${i}" aria-pressed="${inCmp(L)}">${inCmp(L)?'✓ Elegida':'Comparar'}</button>`:`<span class="sub" style="align-self:center;font-size:13px;color:var(--mute)">Plan de trabajo en proceso de carga</span>`}</div></div></article>`}
 function empty(msg){return `<div class="empty">${msg}</div>`}
 function render(){
  plans=[];const c=st.c;
@@ -339,7 +345,7 @@ function summary(){
   const title=num?'Circunscripción '+num:rur?'Zona rural':'Zona urbana';
   const eye=num?'Concejales urbanos':rur?'Concejales rurales':'Concejales urbanos';
   const desc=ps.length?'':`<span class="cdesc">${rur?'Parroquias rurales del cantón':'Cabecera cantonal y parroquias urbanas'}</span>`;
-  return `<button class="circ${d===st.con&&st.tab==='con'?' on':''}" data-con="${d}" style="--k:${CK[d]}"><span class="ctop"><span class="cnum">${num||(rur?ICO.leaf:ICO.city)}</span><span class="ctt"><span class="ceye">${eye}</span><b>${title}</b></span></span>${desc}${ps.length?`<span class="cps">${ps.map(p=>`<i>${esc(p)}</i>`).join('')}${more?`<i class="more">+${more} más</i>`:''}</span>`:''}<span class="cft"><span>${g.listas.length} listas</span><span class="cgo">Ver listas →</span></span></button>`}).join('')}</div>`;
+  return `<button class="circ${d===st.con&&st.tab==='con'?' on':''}" data-con="${d}" style="--k:${CK[d]}">${num?`<span class="cwm" aria-hidden="true">${num}</span>`:''}<span class="ctop"><span class="cnum">${num||(rur?ICO.leaf:ICO.city)}</span><span class="ctt"><span class="ceye">${eye}</span><b>${title}</b></span></span>${desc}${ps.length?`<span class="cps">${ps.map(p=>`<i>${esc(p)}</i>`).join('')}${more?`<i class="more">+${more} más</i>`:''}</span>`:''}<span class="cft"><span>${g.listas.length} listas</span><span class="cgo">Ver listas →</span></span></button>`}).join('')}</div>`;
  s.innerHTML=h}
 // mapa
 function drawMap(){
