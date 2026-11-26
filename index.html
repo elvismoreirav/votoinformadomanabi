@@ -69,7 +69,7 @@ main{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 48px}
 .seg button{min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:6px 12px;cursor:pointer;font-size:14px;font-weight:600}
 .seg button[aria-pressed=true]{background:var(--g7);color:var(--bg);border-color:var(--g7)}
 .seg button i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--k);margin-right:6px;font-style:normal}
-.cards{display:grid;gap:10px}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));align-items:start}
 .col.pre{grid-column:1/-1}.col.pre .cards{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.vice{margin:0 0 4px 60px;font-size:14px;color:var(--mute)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .card .hd{display:flex;gap:10px;align-items:center}
@@ -82,7 +82,7 @@ main{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 48px}
 .names li{display:grid;grid-template-columns:22px 1fr;gap:6px;font-size:15px}
 .names li span{color:var(--mute);font-size:13px}
 .names small{display:block;color:var(--mute);font-size:13px}
-.act{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.act{display:flex;gap:8px;margin-top:10px;align-items:center}.act .btn:first-child{flex:1 1 auto}.act .btn{padding:8px 12px}
 .btn{min-height:44px;border-radius:10px;border:0;background:var(--g);color:#fff;font-weight:600;padding:8px 14px;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--g7);border:1px solid var(--line)}
 .btn[disabled]{opacity:.55;cursor:default}
@@ -118,8 +118,8 @@ dialog[open]{display:flex;flex-direction:column}.mb{flex:1 1 auto;min-height:0}
 .axnav{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.axnav .btn{flex:1 1 140px;justify-content:center}
 .props li{line-height:1.5}
 .loadmsg{color:var(--mute);padding:20px 0}
-@media(max-width:1000px){.stick{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 calc(-1*max(4vw,16px));padding:8px max(4vw,16px) 8px;border-bottom:1px solid var(--line)}.tools{margin-bottom:0}.tabs{margin:8px 0 0}.board{margin-top:12px}.col{scroll-margin-top:150px}}
-@media(max-width:1000px){.board{grid-template-columns:minmax(0,1fr)}.tabs{display:flex}.col[hidden]{display:none}.col:not(.on){display:none}}
+@media(max-width:999px){.stick{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 calc(-1*max(4vw,16px));padding:8px max(4vw,16px) 8px;border-bottom:1px solid var(--line)}.tools{margin-bottom:0}.tabs{margin:8px 0 0}.board{margin-top:12px}.col{scroll-margin-top:150px}}
+.board{grid-template-columns:minmax(0,1fr)}.tabs{display:flex}.col[hidden]{display:none}.col:not(.on){display:none}
 @media(max-width:760px){
 body{font-size:15px}
 header.top{padding:8px 16px;padding-top:max(8px,env(safe-area-inset-top))}header.top img{height:20px}header.top span{font-size:12px}
@@ -146,8 +146,10 @@ main{padding:0 12px 32px}
 .card{padding:12px;border-radius:12px}.card .hd{align-items:flex-start;gap:8px}.badge{font-size:12px}.org{font-size:14px}
 .who{gap:10px;margin:8px 0 2px}.av{width:42px;height:42px;font-size:15px}.who b{font-size:16px}.vice{margin:0 0 2px 52px;font-size:13px}
 .names li{font-size:14px;grid-template-columns:18px 1fr}.names small{font-size:12px}
-.act .btn{width:100%;justify-content:center}
-footer{padding:0 16px 28px;font-size:12px}
+.act .btn{padding:8px 12px;white-space:nowrap}.act .btn:first-child{flex:1 1 auto}.act .btn.cmp{flex:none}
+.cmpbar{left:12px;right:12px;transform:none;max-width:none}.cmpbar span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foot{font-size:12px}
+.cmpt{font-size:13px}.cmpt tbody th{width:88px;font-size:12px;padding:10px 8px}.cmpt th,.cmpt td{padding:10px 8px}.ctab{padding:0 10px 10px}.cmpbar{font-size:13px}
 dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
 .mh{padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}.mh h2{font-size:21px}.mh p{font-size:13px}
 .mb{max-height:none;padding:12px 14px;gap:12px}
@@ -156,11 +158,46 @@ dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;bord
 .mf{padding:8px 14px;padding-bottom:max(8px,env(safe-area-inset-bottom));font-size:12px}.mf span{flex-basis:100%}.mf a{margin:0;width:100%;justify-content:center}
 }
 @media(max-width:760px){.hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "map" "sum"}.map{height:min(74vw,320px)}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.mb{grid-template-columns:minmax(0,1fr)}.radial{max-width:340px}}
+.foot{color:var(--mute);font-size:13px;margin-top:28px;max-width:90ch}
+.btn.cmp[aria-pressed=true]{background:var(--g2);color:var(--ink);border-color:var(--g7)}
+.cmpbar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;gap:6px;align-items:center;background:#1E4D3A;color:#fff;border-radius:999px;padding:6px 6px 6px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100vw - 24px);font-size:14px}
+.cmpbar[hidden]{display:none}
+.cmpbar .btn{background:#F9F8F4;color:#1E4D3A;min-height:40px;border-radius:999px}
+.cmpbar .lnk{background:transparent;border:0;color:#d9e0d6;cursor:pointer;min-height:40px;padding:0 10px;font-weight:600}
+.ctab{flex:1 1 auto;min-height:0;overflow:auto;padding:0 18px 12px}
+table.cmpt{border-collapse:separate;border-spacing:0;width:100%;min-width:calc(var(--k)*230px + 140px);font-size:14px}
+.cmpt th,.cmpt td{vertical-align:top;text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+.cmpt thead th{position:sticky;top:0;background:var(--card);z-index:2;padding-top:14px}
+.cmpt tbody th{width:140px;font-weight:600;position:sticky;left:0;background:var(--card);z-index:1}
+.cmpt ul{margin:0;padding-left:18px;display:grid;gap:4px;line-height:1.4}
+.cmpt .none{color:var(--mute);font-size:13px}
+.cmpt small{color:var(--mute);display:block;margin-top:4px}
+.cnt{display:inline-block;font-size:12px;font-weight:700;background:var(--g2);border-radius:999px;padding:1px 8px;margin:0 0 6px}
+.cmpt .org{display:block;margin:6px 0 2px}
+@media(min-width:1000px){
+.app{display:grid;grid-template-columns:minmax(380px,32vw) minmax(0,1fr);align-items:start}
+.hero{position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 24px 18px;scrollbar-width:thin;scrollbar-color:#4a7560 transparent}
+.hero-in{display:flex;flex-direction:column;max-width:none}
+.mapbox{order:2;margin-top:14px}.summary{order:3;border-radius:14px;margin-top:12px}
+h1{font-size:clamp(30px,2.4vw,38px)}
+.lead{font-size:14px;margin-bottom:14px}
+.map{height:clamp(230px,36vh,420px)}
+.mapnote{font-size:12px}
+.circs{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+main{max-width:none;margin:0;padding:0 clamp(20px,2.5vw,40px) 40px}
+.stick{position:sticky;top:0;z-index:5;background:var(--bg);padding:18px 0 12px;border-bottom:1px solid var(--line)}
+.tools{margin-bottom:12px}
+.tabs{margin:0;gap:8px}.tab{flex:0 0 auto;padding:8px 20px}
+.board{margin-top:18px}
+.col{background:transparent;padding:0}
+.col>h3{font-size:30px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="top"><img id="logo" alt="Shalom"><span>Elecciones seccionales 2027 · Manabí</span></header>
+<header class="top"><img id="logo" alt="Shalom"><span>Elecciones seccionales 2026 · Manabí</span></header>
+<div class="app">
 <section class="hero">
  <div class="hero-in">
   <div class="txt">
@@ -195,8 +232,16 @@ dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;bord
   <section class="col" id="col-con"><h3>Concejales</h3><p class="sub" id="consub">Listas de 5 principales con su suplente</p><div class="seg" id="conseg"></div><div class="cards" id="con"></div></section>
   <section class="col" id="col-jun"><h3>Juntas parroquiales</h3><p class="sub">Vocales de parroquias rurales: elige tu parroquia</p><div class="pchips seg" id="pseg"></div><div class="cards" id="jun"></div></section>
  </div>
+<p class="foot">Fuente principal: Consejo Nacional Electoral (CNE), plataforma Voto Informado: candidaturas inscritas y planes de trabajo registrados, consultados en noviembre de 2026. Límites del mapa: INEC. Las propuestas se resumen de forma automática a partir del plan oficial; ante cualquier duda, abre el documento completo. Portal elaborado por Shalom.</p>
 </main>
-<footer>Fuente: CNE Voto Informado (nóminas tomadas en noviembre de 2026) y planes de trabajo registrados. Circunscripciones de Portoviejo según El Diario (mayo de 2026). Las propuestas se resumen de forma automática a partir del plan oficial; ante cualquier duda, abre el documento completo. Portal elaborado por Shalom.</footer>
+</div>
+<div class="cmpbar" id="cmpbar" hidden role="status"><span id="cmpt"></span><button class="btn" id="cmpgo" type="button">Comparar</button><button class="lnk" id="cmpx" type="button">Limpiar</button></div>
+
+<dialog id="cdlg" aria-labelledby="ct">
+ <div class="mh"><div><h2 id="ct">Comparar propuestas</h2><p id="csub"></p></div><button class="x" id="cx" aria-label="Cerrar">×</button></div>
+ <div class="ctab" id="ctab"></div>
+ <div class="mf"><span>Se muestran hasta 3 propuestas por eje. Abre cada plan para verlas todas.</span></div>
+</dialog>
 <dialog id="dlg" aria-labelledby="dt">
  <div class="mh"><div><h2 id="dt"></h2><p id="dsub"></p></div><button class="x" id="dx" aria-label="Cerrar">×</button></div>
  <div class="mb"><div><p class="vision" id="dvis" hidden></p><svg class="radial" id="rad" viewBox="0 0 360 360" role="img" aria-label="Ejes del plan"></svg></div><div class="props" id="dprops"></div></div>
@@ -221,14 +266,14 @@ const ACOL=['#1E4D3A','#B89F6A','#5E7F67','#73796F','#8C6F3E','#A3B7A5','#3E6B57
 let D,G,st={c:null,con:null,par:null,q:'',tab:'alc'};
 const hasData=n=>D.grupos.some(g=>g.canton===n);
 const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
-let plans=[];
+let plans=[];let cmp={g:null,ls:[]};const inCmp=L=>cmp.ls.some(x=>x.id===L.id);
 function match(L){if(!st.q)return true;const q=st.q;return (L.org_nombre+' '+L.lista+' '+L.cands.map(c=>c.p+' '+c.s).join(' ')).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().includes(q)}
 function card(L,g,big){
  const i=plans.push({L,g})-1, hasP=!!L.hp;
  const people=big?`<div class="who"><div class="av" aria-hidden="true">${esc(ini(L.cands[0].p))}</div><div><b>${esc(tc(L.cands[0].p))}</b></div></div>${g.dign==='PREFECTO'&&L.cands[0].s?`<p class="vice">Viceprefecto/a: ${esc(tc(L.cands[0].s))}</p>`:''}`
  :`<ol class="names">${L.cands.map(c=>`<li><span>${c.n}</span><div>${esc(tc(c.p))}${c.s?`<small>Suplente: ${esc(tc(c.s))}</small>`:''}</div></li>`).join('')}</ol>`;
  return `<article class="card"><div class="hd"><span class="badge">Lista ${esc(L.lista)}</span><span class="org">${esc(ORGTC(L.org_nombre))}</span></div>${people}
- <div class="act">${hasP?`<button class="btn" data-p="${i}">Ver propuestas</button>`:`<span class="sub" style="align-self:center;font-size:13px;color:var(--mute)">Plan de trabajo en proceso de carga</span>`}</div></article>`}
+ <div class="act">${hasP?`<button class="btn" data-p="${i}">Ver propuestas</button><button class="btn ghost cmp" data-cmp="${i}" aria-pressed="${inCmp(L)}">${inCmp(L)?'✓ Elegida':'Comparar'}</button>`:`<span class="sub" style="align-self:center;font-size:13px;color:var(--mute)">Plan de trabajo en proceso de carga</span>`}</div></article>`}
 function empty(msg){return `<div class="empty">${msg}</div>`}
 function render(){
  plans=[];const c=st.c;
@@ -282,13 +327,25 @@ function drawMap(){
  } else h+=G.cantones.map(x=>`<text x="${x.c[0]}" y="${x.c[1]}" text-anchor="middle" style="font-size:${['Manta','Portoviejo','Chone','Pedernales','El Carmen','Jipijapa'].includes(x.n)?11:9}px">${esc(x.n)}</text>`).join('');
  m.setAttribute('viewBox',vb);m.innerHTML=h;$('#back').hidden=!c;
  $('#mapnote').textContent=CI[c]?`Rayas: zona urbana, donde votan las circunscripciones 1 y 2 (el mapa del INEC no separa sus parroquias). En verde, parroquias rurales con junta: tócalas para ver sus listas.`:c?'En verde, las parroquias rurales con junta parroquial; toca una para ver sus listas. Límites INEC 2015: alguna parroquia reciente puede no aparecer en el mapa, pero sí en la lista.':'Límites cantonales y parroquiales: INEC. Toca un cantón para acercarte.'}
-function setC(n,push){st.c=n;st.par=null;st.con=null;
+function setC(n,push){st.c=n;st.par=null;st.con=null;if(cmp.g&&cmp.g.dign!=='PREFECTO'){cmp={g:null,ls:[]};cmpUI()}
  document.querySelectorAll('#pick .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cn===n));$('#allc').value=n||'';
  if(n)setTab(D.grupos.some(g=>g.canton===n&&g.dign==='ALCALDE')?'alc':'jun');
  if(push!==false)history.replaceState(null,'',n?'#'+slug(n):'#');render()}
 function setTab(t){st.tab=t;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.c===t));document.querySelectorAll('.col').forEach(c=>c.classList.toggle('on',c.id==='col-'+t))}
 // modal
-const dlg=$('#dlg');let cur=null,ax=0;
+const dlg=$('#dlg'),cdlg=$('#cdlg');
+const gname=g=>g.dign==='PREFECTO'?'Prefectura de Manabí':g.dign==='ALCALDE'?'Alcaldía de '+g.canton:g.dign==='VOCALES'?'Junta parroquial de '+g.area+' ('+g.canton+')':'Concejales de '+g.canton+', '+DL[g.dign].t.toLowerCase();
+function cmpUI(){const n=cmp.ls.length;$('#cmpbar').hidden=!n;$('#cmpt').textContent=n===1?'Elige otra lista':`${n} listas elegidas`;$('#cmpgo').disabled=n<2}
+function toggleCmp(i){const{L,g}=plans[i];if(cmp.g&&cmp.g!==g)cmp={g:null,ls:[]};
+ const k=cmp.ls.findIndex(x=>x.id===L.id);if(k>=0)cmp.ls.splice(k,1);else{if(cmp.ls.length>=3)cmp.ls.shift();cmp.ls.push(L)}
+ cmp.g=cmp.ls.length?g:null;render();cmpUI()}
+async function openCmp(){if(cmp.ls.length<2)return;$('#csub').textContent=gname(cmp.g)+(MOB.matches?' · Desliza para ver las otras listas':'');$('#ctab').innerHTML='<p class="loadmsg">Cargando propuestas…</p>';if(!cdlg.open)cdlg.showModal();
+ try{await loadPL()}catch(e){$('#ctab').innerHTML='<p class="loadmsg">No se pudieron cargar las propuestas. Revisa tu conexión.</p>';return}
+ const Ls=cmp.ls,Ps=Ls.map(L=>PL[L.id]||{ejes:[]}),ord=[];Ps.forEach(P=>P.ejes.forEach(e=>{if(!ord.some(o=>o.id===e.id))ord.push({id:e.id,nombre:e.nombre})}));
+ const tot=P=>P.ejes.reduce((a,e)=>a+e.propuestas.length,0);
+ let h=`<table class="cmpt" style="--k:${Ls.length}"><thead><tr><th>Eje</th>${Ls.map((L,k)=>{const pi=plans.findIndex(p=>p.L.id===L.id);return `<th><span class="badge">Lista ${esc(L.lista)}</span><span class="org">${esc(ORGTC(L.org_nombre))}</span><small>${esc(tc(L.cands[0].p))}</small><span class="cnt">${tot(Ps[k])} propuestas · ${Ps[k].ejes.length} ejes</span>${pi>=0?`<br><button class="btn ghost" data-p="${pi}" style="min-height:36px;font-size:13px">Ver plan completo</button>`:''}</th>`}).join('')}</tr></thead><tbody>`;
+ h+=ord.map(o=>`<tr><th>${esc(o.nombre)}</th>${Ps.map(P=>{const e=P.ejes.find(x=>x.id===o.id);return `<td>${e?`<span class="cnt">${e.propuestas.length}</span><ul>${e.propuestas.slice(0,3).map(p=>`<li>${esc(p)}</li>`).join('')}</ul>${e.propuestas.length>3?`<small>y ${e.propuestas.length-3} más en el plan</small>`:''}`:'<span class="none">Sin propuestas en este eje</span>'}</td>`}).join('')}</tr>`).join('');
+ $('#ctab').innerHTML=h+'</tbody></table>';$('#ctab').scrollTop=0}let cur=null,ax=0;
 let PL=null,plP=null;const loadPL=()=>plP||(plP=fetch('planes.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(p=>PL=p).catch(e=>{plP=null;throw e}));
 async function openPlan(i){cur=plans[i];ax=0;const{L,g}=cur;
  $('#dt').textContent=ORGTC(L.org_nombre)+' · Lista '+L.lista;
@@ -313,8 +370,12 @@ function drawRad(){const E=cur.P.ejes,n=E.length,R=n>=8?128:126,r=n>=8?46:50,cx=
 const MOB=matchMedia('(max-width:760px)');
 function goAx(k){ax=k;drawRad();if(MOB.matches)$('#dprops').scrollIntoView({behavior:'smooth',block:'start'});else $('#dprops').scrollTop=0}
 // eventos
-document.addEventListener('click',e=>{const t=e.target.closest('[data-p],[data-con],[data-par],[data-cn],[data-pq],[data-ax],[data-axs],.tab,#back,#dx,#chg');if(!t)return;
- if(t.dataset.p)openPlan(+t.dataset.p);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-p],[data-cmp],[data-con],[data-par],[data-cn],[data-pq],[data-ax],[data-axs],.tab,#back,#dx,#chg,#cmpgo,#cmpx,#cx');if(!t)return;
+ if(t.dataset.p){if(cdlg.open)cdlg.close();openPlan(+t.dataset.p)}
+ else if(t.dataset.cmp)toggleCmp(+t.dataset.cmp);
+ else if(t.id==='cmpgo')openCmp();
+ else if(t.id==='cmpx'){cmp={g:null,ls:[]};render();cmpUI()}
+ else if(t.id==='cx')cdlg.close();
  else if(t.dataset.con){st.con=t.dataset.con;setTab('con');render();if(t.classList.contains('circ'))$('#col-con').scrollIntoView({behavior:'smooth'})}
  else if(t.dataset.par){st.par=t.dataset.par;render()}
  else if(t.dataset.cn){if(t.dataset.cn!==st.c)setC(t.dataset.cn)}
@@ -326,7 +387,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-p],[data-c
  else if(t.id==='back')setC(null);
  else if(t.id==='dx')dlg.close()});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset?.ax){e.preventDefault();goAx(+e.target.dataset.ax)}});
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});cdlg.addEventListener('click',e=>{if(e.target===cdlg)cdlg.close()});
 $('#q').addEventListener('input',e=>{st.q=e.target.value.trim().normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();render()});
 $('#allc').addEventListener('change',e=>{setC(e.target.value||null);if(MOB.matches&&e.target.value)$('#summary').scrollIntoView({behavior:'smooth',block:'start'})});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);const c=G.cantones.find(x=>slug(x.n)===h);if((c?.n||null)!==st.c)setC(c?.n||null,false)});
