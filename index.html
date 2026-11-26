@@ -393,9 +393,9 @@ $('#allc').addEventListener('change',e=>{setC(e.target.value||null);if(MOB.match
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);const c=G.cantones.find(x=>slug(x.n)===h);if((c?.n||null)!==st.c)setC(c?.n||null,false)});
 // carga
 Promise.all([fetch('data.json').then(r=>r.json()),fetch('geo.json').then(r=>r.json()),fetch('logo.txt').then(r=>r.text())]).then(([d,g,lg])=>{D=d;G=g;$('#logo').src='data:image/png;base64,'+lg.trim();
- $('#pick').innerHTML=['Manta','Portoviejo','Chone'].map(n=>`<button class="chip" data-cn="${n}" aria-pressed="false">${n}</button>`).join('');
+ $('#pick').innerHTML=['Portoviejo','Manta','Chone'].map(n=>`<button class="chip" data-cn="${n}" aria-pressed="false">${n}</button>`).join('');
  $('#allc').innerHTML='<option value="">Toda Manabí</option>'+G.cantones.map(x=>x.n).sort((a,b)=>a.localeCompare(b,'es')).map(n=>`<option value="${esc(n)}">${esc(n)}${hasData(n)?'':' (sin datos aún)'}</option>`).join('');
- const h=location.hash.slice(1),c=G.cantones.find(x=>slug(x.n)===h);setC(c?c.n:'Manta',false);
+ const h=location.hash.slice(1),c=G.cantones.find(x=>slug(x.n)===h);setC(c?c.n:'Portoviejo',false);
  (window.requestIdleCallback||setTimeout)(()=>loadPL().catch(()=>{}),{timeout:2500})}).catch(()=>{$('#summary').innerHTML='<p>No se pudieron cargar los datos. Recarga la página.</p>'});
 }
 </script>
