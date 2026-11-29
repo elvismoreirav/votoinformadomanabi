@@ -164,12 +164,12 @@ main{padding:0 12px 32px}
 .cur button{min-height:32px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--g7)}
 .search{min-height:44px;padding:8px 12px}
 .tabs{gap:4px;overflow:visible}.tab{min-height:44px;font-size:13px;padding:4px 2px;line-height:1.15;border-radius:10px}
-.long{display:none}.short{display:inline}
+.long{display:none}.short{display:inline}.tab{font-size:12.5px}
 .col{padding:12px 10px;border-radius:22px 6px 22px 6px}.col>h3{font-size:22px;line-height:1.1}.col>.sub{font-size:13px;line-height:1.4;margin-bottom:8px}
 .col.pre .cards{grid-template-columns:minmax(0,1fr)}
 .seg{flex-wrap:nowrap;overflow-x:auto;margin:0 -10px 10px;padding:0 10px 4px;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}.seg button{flex:none;font-size:13px}
 .card{border-radius:18px 6px 18px 6px}.card .hd{align-items:flex-start;gap:8px;padding:10px 56px 10px 12px}.card .bd{padding:2px 12px 12px}.card .wm{font-size:46px}.badge{font-size:12px}.org{font-size:14px}
-.who{gap:10px;margin:8px 0 2px}.av{width:42px;height:42px;font-size:15px}.who b{font-size:16px}.vice{margin:0 0 2px 52px;font-size:13px}
+.who{gap:10px;margin:8px 0 2px}.phw{width:42px;height:42px}.av{width:42px;height:42px;font-size:15px}.who b{font-size:16px}.vice{margin:0 0 2px 52px;font-size:13px}
 .names li{font-size:14px;grid-template-columns:18px 1fr}.names small{font-size:12px}
 .act .btn{padding:8px 12px;white-space:nowrap}.act .btn:first-child{flex:1 1 auto}.act .btn.cmp{flex:none}
 .cmpbar{left:12px;right:12px;transform:none;max-width:none}.cmpbar span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -182,8 +182,11 @@ dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;bord
 .props h3{font-size:19px}.props ol{padding-left:20px}.props li{font-size:15px}
 .mf{padding:8px 14px;padding-bottom:max(8px,env(safe-area-inset-bottom));font-size:12px}.mf span{flex-basis:100%}.mf a{margin:0;width:100%;justify-content:center}
 }
-@media(max-width:760px){.hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "map" "sum"}.map{height:min(74vw,320px)}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.mb{grid-template-columns:minmax(0,1fr)}.radial{max-width:340px}}
+@media(max-width:760px){.hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "map" "sum"}.map{height:min(74vw,320px)}.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.mb{grid-template-columns:minmax(0,1fr)}.radial{max-width:340px}}
 .foot{color:var(--mute);font-size:13px;margin-top:28px;max-width:90ch}
+.phw{position:relative;flex:none;width:52px;height:52px}.phw img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 20%;box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--oc)}
+.cpp{margin:8px 0 6px;font-size:14px;line-height:1.5}.cpp strong{color:var(--g7)}
+.card details{font-size:13.5px;color:var(--mute);line-height:1.5}.card summary{cursor:pointer;font-weight:600;color:var(--g7);min-height:32px;display:flex;align-items:center;list-style:none}.card summary::-webkit-details-marker{display:none}.card summary::before{content:"+";display:inline-grid;place-items:center;width:18px;height:18px;margin-right:6px;border-radius:50%;background:var(--g2);font-size:13px}.card details[open] summary::before{content:"−"}.card details p{margin:2px 0 6px}
 .btn.cmp[aria-pressed=true]{background:var(--g2);color:var(--ink);border-color:var(--g7)}
 .cmpbar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;gap:6px;align-items:center;background:#1E4D3A;color:#fff;border-radius:999px;padding:6px 6px 6px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100vw - 24px);font-size:14px}
 .cmpbar[hidden]{display:none}
@@ -227,7 +230,7 @@ main{max-width:none;margin:0;padding:0 clamp(20px,2.5vw,40px) 40px}
  <div class="hero-in">
   <div class="txt">
    <h1>Conoce a quién eliges en tu cantón</h1>
-   <p class="lead">Elige tu cantón en el mapa o en la lista. Verás quién postula a la prefectura, a la alcaldía, al concejo y a tu junta parroquial, y qué propone cada lista en su plan de trabajo.</p>
+   <p class="lead">Elige tu cantón en el mapa o en la lista. Verás quién postula a la prefectura, a la alcaldía, al concejo, a tu junta parroquial y al Consejo de Participación Ciudadana, y qué propone cada lista en su plan de trabajo.</p>
    <div class="pick" id="pick"></div>
    <label for="allc" class="mapnote">Otro cantón de Manabí</label><br>
    <select id="allc"></select>
@@ -245,10 +248,11 @@ main{max-width:none;margin:0;padding:0 clamp(20px,2.5vw,40px) 40px}
  <div class="cur"><span>Cantón: <b id="curn">Manabí</b></span><button id="chg" type="button">Cambiar</button></div>
  <div class="tools"><input class="search" id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Buscar candidato o partido" aria-label="Buscar candidato, lista o partido"></div>
  <div class="tabs" role="tablist" id="tabs">
-  <button class="tab" role="tab" data-c="pre" aria-selected="false">Prefectura<span class="n" data-n="pre"></span></button>
-  <button class="tab" role="tab" data-c="alc" aria-selected="true">Alcaldía<span class="n" data-n="alc"></span></button>
-  <button class="tab" role="tab" data-c="con" aria-selected="false">Concejales<span class="n" data-n="con"></span></button>
+  <button class="tab" role="tab" data-c="pre" aria-selected="false"><span class="long">Prefectura</span><span class="short">Prefecto</span><span class="n" data-n="pre"></span></button>
+  <button class="tab" role="tab" data-c="alc" aria-selected="true"><span class="long">Alcaldía</span><span class="short">Alcalde</span><span class="n" data-n="alc"></span></button>
+  <button class="tab" role="tab" data-c="con" aria-selected="false"><span class="long">Concejales</span><span class="short">Concejo</span><span class="n" data-n="con"></span></button>
   <button class="tab" role="tab" data-c="jun" aria-selected="false">Juntas<span class="long"> parroquiales</span><span class="n" data-n="jun"></span></button>
+  <button class="tab" role="tab" data-c="cp" aria-selected="false">CPCCS<span class="n" data-n="cp"></span></button>
  </div>
  </div>
  <div class="board">
@@ -256,8 +260,9 @@ main{max-width:none;margin:0;padding:0 clamp(20px,2.5vw,40px) 40px}
   <section class="col on" id="col-alc"><h3>Alcaldía</h3><p class="sub">Una persona por lista</p><div class="cards" id="alc"></div></section>
   <section class="col" id="col-con"><h3>Concejales</h3><p class="sub" id="consub">Listas de 5 principales con su suplente</p><div class="seg" id="conseg"></div><div class="cards" id="con"></div></section>
   <section class="col" id="col-jun"><h3>Juntas parroquiales</h3><p class="sub">Vocales de parroquias rurales: elige tu parroquia</p><div class="pchips seg" id="pseg"></div><div class="cards" id="jun"></div></section>
+  <section class="col" id="col-cp"><h3>Consejo de Participación Ciudadana y Control Social</h3><p class="sub">Elección nacional: vota todo el país. Se eligen 7 consejeros y consejeras, que se postulan sin partido político. Ordenados por casillero de la papeleta.</p><div class="seg" id="cpseg"></div><div class="cards" id="cp"></div></section>
  </div>
-<p class="foot">Fuente principal: Consejo Nacional Electoral (CNE), plataforma Voto Informado: candidaturas inscritas y planes de trabajo registrados, consultados en noviembre de 2026. Límites del mapa: INEC. Las propuestas se resumen de forma automática a partir del plan oficial; ante cualquier duda, abre el documento completo. Portal elaborado por Shalom.</p>
+<p class="foot">Fuente principal: Consejo Nacional Electoral (CNE), plataforma Voto Informado: candidaturas inscritas, planes de trabajo y fichas de propuesta y trayectoria del CPCCS, consultados en noviembre de 2026. Límites del mapa: INEC. Las propuestas se resumen de forma automática a partir del plan oficial; ante cualquier duda, abre el documento completo. Portal elaborado por Shalom.</p>
 </main>
 </div>
 <div class="cmpbar" id="cmpbar" hidden role="status"><span id="cmpt"></span><button class="btn" id="cmpgo" type="button">Comparar</button><button class="lnk" id="cmpx" type="button">Limpiar</button></div>
@@ -288,7 +293,11 @@ const cdesc=(c,d)=>CI[c]?.[d]||(d==='CONCEJALES_RUR'?'Representan a las parroqui
 const nrm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const pmatch=(a,b)=>{a=nrm(a);b=nrm(b);return a===b||(a.length>5&&b.length>5&&(a.startsWith(b.slice(0,7))||b.startsWith(a.slice(0,7))))};
 const ACOL=['#5A6B78','#8C6F3E','#3E6B57','#5C6157','#6E5A2E','#2F6B54','#7A6A4A','#4B5E52','#A0824A','#56745F'];
-let D,G,st={c:null,con:null,par:null,q:'',tab:'alc'};
+let D,G,CP=[],st={c:null,con:null,par:null,q:'',tab:'alc',cpg:'H'};
+const CPG={H:{t:'Hombres',k:'#5A6B78'},M:{t:'Mujeres',k:'#8C6F3E'},P:{t:'Pueblos y nacionalidades',k:'#2F6B54'}};
+const cpm=r=>!st.q||r.name.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().includes(st.q);
+const CPB='https://backend-apps.cne.gob.ec/repository/api/File/Get?file=votoinformado/140/';
+function cpcard(r){const k=CPG[r.g].k;return `<article class="card" style="--oc:${k}"><div class="hd"><span class="wm" aria-hidden="true">${r.n}</span><span class="badge">Casillero ${r.n}</span><span class="org">CPCCS · ${CPG[r.g].t}</span></div><div class="bd"><div class="who"><div class="phw"><div class="av" aria-hidden="true">${esc(ini(r.name))}</div><img src="${CPB}fotos-igm/${r.id}.webp" alt="" loading="lazy" onerror="this.remove()"></div><div><b>${esc(tc(r.name))}</b></div></div>${r.prop?`<p class="cpp"><strong>Propone:</strong> ${esc(r.prop)}</p>`:'<p class="cpp">Su propuesta está en la ficha oficial.</p>'}${r.tray?`<details><summary>Trayectoria</summary><p>${esc(r.tray)}</p></details>`:''}<div class="act"><a class="btn ghost" href="${CPB}cpccs/info-cpccs/${r.id}.pdf" target="_blank" rel="noopener">Ficha oficial del CNE (PDF)</a></div></div></article>`}
 const hasData=n=>D.grupos.some(g=>g.canton===n);
 const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
 let plans=[];let cmp={g:null,ls:[]};const inCmp=L=>cmp.ls.some(x=>x.id===L.id);
@@ -324,7 +333,10 @@ function render(){
  $('#pseg').innerHTML=gj.map(g=>`<button aria-pressed="${g.area===st.par}" data-par="${esc(g.area)}">${esc(g.area)}</button>`).join('');
  const g3=gj.find(g=>g.area===st.par);const lj=g3?g3.listas.filter(match):[];
  $('#jun').innerHTML=!c?'':!g3?empty(`Aún no cargamos juntas parroquiales de ${esc(c)}.`):lj.length?lj.map(L=>card(L,g3,false)).join(''):empty('Ninguna lista coincide con tu búsqueda.');
- const cnt={pre:lp.length,alc:la.length,con:gc.reduce((a,g)=>a+g.listas.filter(match).length,0),jun:gj.reduce((a,g)=>a+g.listas.filter(match).length,0)};
+ const cpl=CP.filter(r=>r.g===st.cpg&&cpm(r));
+ $('#cpseg').innerHTML=Object.entries(CPG).map(([g,v])=>`<button aria-pressed="${g===st.cpg}" data-cpg="${g}" style="--k:${v.k}"><i></i>${v.t} (${CP.filter(r=>r.g===g).length})</button>`).join('');
+ $('#cp').innerHTML=!CP.length?empty('No se pudo cargar la información del CPCCS.'):cpl.length?cpl.map(cpcard).join(''):empty('Ninguna candidatura coincide con tu búsqueda.');
+ const cnt={cp:CP.filter(cpm).length,pre:lp.length,alc:la.length,con:gc.reduce((a,g)=>a+g.listas.filter(match).length,0),jun:gj.reduce((a,g)=>a+g.listas.filter(match).length,0)};
  document.querySelectorAll('.tab .n').forEach(n=>n.textContent=st.q?cnt[n.dataset.n]:'');
  $('#curn').textContent=c||'Toda Manabí';
  summary();drawMap();
@@ -404,8 +416,9 @@ function drawRad(){const E=cur.P.ejes,n=E.length,R=n>=8?128:126,r=n>=8?46:50,cx=
 const MOB=matchMedia('(max-width:760px)');
 function goAx(k){ax=k;drawRad();if(MOB.matches)$('#dprops').scrollIntoView({behavior:'smooth',block:'start'});else $('#dprops').scrollTop=0}
 // eventos
-document.addEventListener('click',e=>{const t=e.target.closest('[data-p],[data-cmp],[data-con],[data-par],[data-cn],[data-pq],[data-ax],[data-axs],.tab,#back,#dx,#chg,#cmpgo,#cmpx,#cx');if(!t)return;
- if(t.dataset.p){if(cdlg.open)cdlg.close();openPlan(+t.dataset.p)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-cpg],[data-p],[data-cmp],[data-con],[data-par],[data-cn],[data-pq],[data-ax],[data-axs],.tab,#back,#dx,#chg,#cmpgo,#cmpx,#cx');if(!t)return;
+ if(t.dataset.cpg){st.cpg=t.dataset.cpg;render()}
+ else if(t.dataset.p){if(cdlg.open)cdlg.close();openPlan(+t.dataset.p)}
  else if(t.dataset.cmp)toggleCmp(+t.dataset.cmp);
  else if(t.id==='cmpgo')openCmp();
  else if(t.id==='cmpx'){cmp={g:null,ls:[]};render();cmpUI()}
@@ -426,7 +439,7 @@ $('#q').addEventListener('input',e=>{st.q=e.target.value.trim().normalize('NFD')
 $('#allc').addEventListener('change',e=>{setC(e.target.value||null);if(MOB.matches&&e.target.value)$('#summary').scrollIntoView({behavior:'smooth',block:'start'})});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);const c=G.cantones.find(x=>slug(x.n)===h);if((c?.n||null)!==st.c)setC(c?.n||null,false)});
 // carga
-Promise.all([fetch('data.json').then(r=>r.json()),fetch('geo.json').then(r=>r.json()),fetch('logo.txt').then(r=>r.text())]).then(([d,g,lg])=>{D=d;G=g;$('#logo').src='data:image/png;base64,'+lg.trim();
+Promise.all([fetch('data.json').then(r=>r.json()),fetch('geo.json').then(r=>r.json()),fetch('logo.txt').then(r=>r.text()),fetch('cpccs.json').then(r=>r.json()).catch(()=>[])]).then(([d,g,lg,cp])=>{D=d;G=g;CP=cp;$('#logo').src='data:image/png;base64,'+lg.trim();
  $('#pick').innerHTML=['Portoviejo','Manta','Chone'].map(n=>`<button class="chip" data-cn="${n}" aria-pressed="false">${n}</button>`).join('');
  $('#allc').innerHTML='<option value="">Toda Manabí</option>'+G.cantones.map(x=>x.n).sort((a,b)=>a.localeCompare(b,'es')).map(n=>`<option value="${esc(n)}">${esc(n)}${hasData(n)?'':' (sin datos aún)'}</option>`).join('');
  const h=location.hash.slice(1),c=G.cantones.find(x=>slug(x.n)===h);setC(c?c.n:'Portoviejo',false);
